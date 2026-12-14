@@ -235,7 +235,7 @@
 ## 5. Benchmark：AudienceDyn（暂名）
 
 **一句话**：以**逐镜头真人观众轨迹**为金标准，评测模型能否**预测**、能否**引导**观众轨迹。
-结构参照 CineEvolve（训练集 + 测试集）和 VBench（分维度评测 + 每个维度与真人对齐）；画面质量直接沿用 VBench。
+结构参照 CineEvolve（训练集 + 测试集）和 VBench（分维度评测 + 每个维度与真人对齐）；画面质量沿用 VBench，其中美学一项换成更新的 VGA-Bench 美学评测模型（见 5.5）。
 
 ### 5.1 组成
 
@@ -354,7 +354,7 @@ VLM 静音看一遍片段，一次输出全部标注：
 | | 悬念 | 揭示后到结局前，结局是否悬而未决 | 逐镜头悬念与目标"想知道后续的程度"的相关性 |
 | | 情感预期 | 观众是否在该盼望时盼望、该担心时担心 | 逐镜头"最希望的结局"发生的概率与目标轨迹的相关性 |
 | 信息传达 | 传达率 | 必须传达的关键事实是否被看到 | 关键事实中被观众模型判断为"画面中出现了"的比例 |
-| 画面质量 | 沿用 VBench | 主体 / 背景一致性、美学、画质、运动平滑度，加跨镜头一致性 | VBench 及现有工具 |
+| 画面质量 | 沿用 VBench，美学一项替换 | 主体 / 背景一致性、画质、运动平滑度，加跨镜头一致性；美学 | 前几项用 VBench 及现有工具；美学用 VGA-Bench 的 VAQA-Net（CVPR 2026，在生成视频上用专家标注训练，覆盖构图、景别、光线、色彩），代替 VBench 中较旧的 LAION 美学分 |
 
 - **不单独报告的**：理解度与传达率高度重叠，只作内部检查（用于导演奖励和反捷径检查）；揭示时机已由控制成功率逐镜头覆盖；戏剧反讽只适用于部分片段，在"含戏剧反讽"子集上分层报告
 - **反捷径检查**：悬念很高或观众很担心（情感预期很低）、但关键事实传达率很低，或理解度很低却很"惊喜"的视频标记为"可疑"，防止靠画面氛围骗分
@@ -376,6 +376,7 @@ VLM 静音看一遍片段，一次输出全部标注：
 - Fong & Gui. *Modeling Story Expectations to Understand Engagement*. 2024 — https://arxiv.org/abs/2412.15239
 - *Bayesian Modelling of the Well-Made Surprise*. ANU, 2022
 - Huang et al. *VBench: Comprehensive Benchmark Suite for Video Generative Models*. CVPR 2024 — https://arxiv.org/abs/2311.17982
+- Jiang et al. *VGA-Bench: A Unified Benchmark and Multi-Model Framework for Video Aesthetics and Generation Quality Evaluation*. CVPR 2026 — https://arxiv.org/abs/2604.10127
 - Chinchure et al. *Spotlight: Identifying and Localizing Video Generation Errors Using VLMs*. ECCV 2026 — https://arxiv.org/abs/2511.18102
 - Bain et al. *Condensed Movies: Story Based Retrieval with Contextual Embeddings*. ACCV 2020 — https://arxiv.org/abs/2005.04208
 - Ghermi et al. *Long Story Short: Story-level Video Understanding from 20K Short Films*（SF20K）. 2025 — https://arxiv.org/abs/2406.10221
